@@ -13,3 +13,6 @@ global using Refit;
 global using MVFC.Mediator.Tests.Services;
 global using MVFC.Mediator.Tests.Fixture;
 global using System.Net;
+global using System.Text.Json;
+global using System.Text.Json.Serialization;
+global using System.Text.Json.Serialization.Metadata;

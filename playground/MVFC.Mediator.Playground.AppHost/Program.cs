@@ -1,5 +1,5 @@
 ﻿var builder = DistributedApplication.CreateBuilder(args);
 
-builder.AddProject<Projects.MVFC_Mediator_Playground_Api>("api");
+builder.AddDotnetProject("api", "../MVFC.Mediator.Playground.Api/MVFC.Mediator.Playground.Api.csproj");
 
 await builder.Build().RunAsync().ConfigureAwait(false);

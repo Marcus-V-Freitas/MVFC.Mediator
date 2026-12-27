@@ -15,7 +15,17 @@ public sealed class AppHostFixture : IAsyncLifetime
 
         _appHttpClient = _appHost.CreateHttpClient("api");
 
-        PlaygroundApi = RestService.ForGenerated<IPlaygroundApiClient>(_appHttpClient);
+        PlaygroundApi = RestService.ForGenerated<IPlaygroundApiClient>(_appHttpClient, new RefitSettings
+        {
+            ContentSerializer = new SystemTextJsonContentSerializer(new JsonSerializerOptions(JsonSerializerDefaults.Web)
+            {
+                TypeInfoResolver = new DefaultJsonTypeInfoResolver(),
+                Converters =
+                {
+                    new JsonStringEnumConverter(JsonNamingPolicy.CamelCase),
+                },
+            }),
+        });
     }
 
     public async ValueTask DisposeAsync()
